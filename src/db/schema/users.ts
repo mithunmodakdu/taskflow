@@ -7,6 +7,7 @@ export const usersTable = pgTable("users", {
   email: varchar({length: 300}).notNull().unique(),
   phone: varchar({length: 20}).unique(),
   isActive: boolean("is_active").notNull().default(false),
-  createdAt: timestamp("created_at", {withTimezone: true}).notNull().defaultNow()
+  createdAt: timestamp("created_at", {withTimezone: true}).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", {withTimezone: true}).notNull().defaultNow()
 
 });
