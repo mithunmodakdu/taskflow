@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
-import { db } from "./db";
-import { usersTable } from "./db/schema/users";
+import { eq } from "drizzle-orm"
+import { db } from "./db"
+import { usersTable } from "./db/schema/users"
 
 // const main = async() => {
 //   try {
@@ -27,15 +27,32 @@ import { usersTable } from "./db/schema/users";
 //   await db.$client.end();
 // }
 
-const main = async() => {
- const users = await db.select().from(usersTable);
- console.log("All:", users)
+// const main = async() => {
+//  const users = await db.select().from(usersTable);
+//  console.log("All:", users)
 
- const [user] = await db.select().from(usersTable).where(eq(usersTable.email, 'john@gmail.com'))
-  console.log("One", user)
-  
+//  const [user] = await db.select().from(usersTable).where(eq(usersTable.email, 'john@gmail.com'))
+//   console.log("One", user)
 
-  await db.$client.end();
+//   await db.$client.end();
+// }
+
+// const main = async () => {
+// 	const [updated] = await db
+// 		.update(usersTable)
+// 		.set({ age: 50 })
+// 		.where(eq(usersTable.email, "john@gmail.com"))
+//     .returning();
+
+// 	console.log("updated:", updated)
+
+// 	await db.$client.end()
+// }
+
+const main = async () => {
+	await db.delete(usersTable).where(eq(usersTable.email, "john1@gmail.com"))
+
+	await db.$client.end()
 }
 
-main();
+main()

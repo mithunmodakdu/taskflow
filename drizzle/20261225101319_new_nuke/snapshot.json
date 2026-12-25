@@ -1,47 +1,37 @@
 {
-  "type": "diff",
-  "version": "10",
-  "dialect": "postgres",
-  "id": "c539a73a-1753-4cc7-a916-3df917659753",
-  "prevIds": [
-    "46f44d8b-f995-46d3-93b4-ee636a182f02"
-  ],
-  "footprints": [
-    {
-      "statementType": "add_column",
-      "statementTarget": [
-        "column",
-        "public",
-        "users",
-        "updated_at"
-      ],
-      "writes": [
-        "s|col|public.users.updated_at",
-        "n|col|public.users.updated_at",
-        "e|col|public.users.updated_at"
-      ],
-      "reads": [
-        "n|tbl|public.users",
-        "n|sch|public"
-      ]
-    }
-  ],
-  "deltas": [
-    {
-      "op": "create",
-      "row": {
-        "schema": "public",
-        "table": "users",
-        "name": "updated_at",
-        "type": "timestamp with time zone",
-        "typeSchema": null,
-        "notNull": true,
-        "dimensions": 0,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "entityType": "columns"
-      }
-    }
-  ]
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "c539a73a-1753-4cc7-a916-3df917659753",
+	"prevIds": ["46f44d8b-f995-46d3-93b4-ee636a182f02"],
+	"footprints": [
+		{
+			"statementType": "add_column",
+			"statementTarget": ["column", "public", "users", "updated_at"],
+			"writes": [
+				"s|col|public.users.updated_at",
+				"n|col|public.users.updated_at",
+				"e|col|public.users.updated_at"
+			],
+			"reads": ["n|tbl|public.users", "n|sch|public"]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "users",
+				"name": "updated_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		}
+	]
 }
