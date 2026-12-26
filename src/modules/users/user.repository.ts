@@ -2,11 +2,11 @@ import { eq } from "drizzle-orm";
 import { db } from "../../db";
 import { NewUser, usersTable } from "../../db/schema/users";
 
-export const findAllUsers = () => {
+export const findAll = () => {
   return db.select().from(usersTable);
 };
 
-export const findUserById = async (id: number) => {
+export const findById = async (id: number) => {
   const [user] = await db
     .select()
     .from(usersTable)
@@ -14,7 +14,7 @@ export const findUserById = async (id: number) => {
   return user;
 };
 
-export const findUserByEmail = async (email: string) => {
+export const findByEmail = async (email: string) => {
   const [user] = await db
     .select()
     .from(usersTable)
@@ -22,7 +22,7 @@ export const findUserByEmail = async (email: string) => {
   return user;
 };
 
-export const createUser = async (data: NewUser) => {
+export const create = async (data: NewUser) => {
   const [user] = await db.insert(usersTable).values(data).returning();
   if (!user) {
     throw new Error("Failed to create user");
@@ -30,7 +30,7 @@ export const createUser = async (data: NewUser) => {
   return user;
 };
 
-export const updateUser = async (id: number, data: Partial<NewUser>) => {
+export const update = async (id: number, data: Partial<NewUser>) => {
   const [user] = await db.update(usersTable).set(data).where(eq(usersTable.id, id)).returning();
   if (!user) {
     throw new Error("Failed to update user");
@@ -39,7 +39,7 @@ export const updateUser = async (id: number, data: Partial<NewUser>) => {
   return user;
 };
 
-export const deleteUser = async (id: number) => {
+export const remove = async (id: number) => {
   await db.delete(usersTable).where(eq(usersTable.id, id));
 
 };
