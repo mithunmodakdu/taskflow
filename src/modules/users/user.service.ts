@@ -26,3 +26,4 @@ export const createUser = async(payload: NewUser) => {
     data: user  
   }
 }
+
