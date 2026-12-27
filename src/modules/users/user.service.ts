@@ -1,4 +1,3 @@
-import { db } from "../../db";
 import { NewUser } from "../../db/schema/users";
 import * as userRepository from "./user.repository";
 
