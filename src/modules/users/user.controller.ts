@@ -1,23 +1,8 @@
 import { Request, Response } from "express";
 import * as userService from "./user.service";
-import { date } from "drizzle-orm/cockroach-core";
-import { CreateUserZodSchema } from "./user.validation";
-import { z } from "zod";
 
 export const createUser = async(req: Request, res: Response) => {
-	const parsed = CreateUserZodSchema.safeParse(req.body);
-
-	if(!parsed.success){
-		res.status(400).json({
-			success: false,
-			message: parsed.error.issues[0]?.message ?? "Validation failed",
-			error: z.flattenError(parsed.error)
-		})
-
-		return;
-	}
-
-  const result = await userService.createUser(parsed.data);
+  const result = await userService.createUser(req.body);
 
   if(!result.ok){
     res.status(409).json({
