@@ -24,3 +24,9 @@ app.get("/", (_req: Request, res: Response) => {
 		author: "Mithun Modak",
 	})
 })
+
+
+// Not Found middleware
+app.use((_req: Request, res: Response) => {
+	res.status(404).json({message: "Route Not Found"})
+})
