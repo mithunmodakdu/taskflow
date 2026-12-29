@@ -1,20 +1,20 @@
-import { Router } from "express";
-import * as userController from "./user.controller";
-import { validateRequest } from "../../middlewares/validateRequest";
-import { CreateUserZodSchema, UpdateUserZodSchema } from "./user.validation";
+import { Router } from "express"
+import { validateRequest } from "../../middlewares/validateRequest"
+import * as userController from "./user.controller"
+import { CreateUserZodSchema, UpdateUserZodSchema } from "./user.validation"
 
-export const userRoutes = Router();
+export const userRoutes = Router()
 
 userRoutes.post(
-  "/",
-  validateRequest(CreateUserZodSchema),
-  userController.createUser,
-);
-userRoutes.get("/", userController.getAllUsers);
-userRoutes.get("/:id", userController.getUserById);
+	"/",
+	validateRequest(CreateUserZodSchema),
+	userController.createUser,
+)
+userRoutes.get("/", userController.getAllUsers)
+userRoutes.get("/:id", userController.getUserById)
 userRoutes.patch(
-  "/:id",
-  validateRequest(UpdateUserZodSchema),
-  userController.updateUser,
-);
-userRoutes.delete("/:id", userController.deleteUser);
+	"/:id",
+	validateRequest(UpdateUserZodSchema),
+	userController.updateUser,
+)
+userRoutes.delete("/:id", userController.deleteUser)
