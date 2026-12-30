@@ -1,7 +1,10 @@
 import { Router } from "express"
-import { validateRequest } from "../../middlewares/validateRequest"
-import * as userController from "./user.controller"
-import { CreateUserZodSchema, UpdateUserZodSchema } from "./user.validation"
+import { validateRequest } from "@/middlewares/validateRequest"
+import * as userController from "@/modules/users/user.controller"
+import {
+	CreateUserZodSchema,
+	UpdateUserZodSchema,
+} from "@/modules/users/user.validation"
 
 export const userRoutes = Router()
 
